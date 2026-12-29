@@ -2,7 +2,7 @@
 
 | Environment | Status | Notes |
 |---|---|---|
-| Galaxy S25 / Android 17 / One UI 9 | Primary target; not device-tested | User-reported target environment |
+| Galaxy S25 / Android 17 / One UI 9 | Primary runtime target; not device-tested | App currently compiles against stable SDK 36 because SDK 37 is not published in the runner's stable package channel |
 | Android 15+ Samsung devices | Planned | Requires per-One-UI investigation |
 | Android 10–14 | Build minimum only; not validated | No feature compatibility claim |
 
