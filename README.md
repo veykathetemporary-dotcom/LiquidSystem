@@ -36,7 +36,7 @@ Not implemented yet:
 
 The GitHub Actions workflow builds `app/build/outputs/apk/debug/app-debug.apk` on pushes and pull requests.
 
-The first build uses Android SDK 37 and Java 17. The local assistant execution environment currently has Java 21 but no Android SDK or Gradle installation, so APK compilation must be verified by the GitHub Actions runner.
+The first build uses Android SDK 37 and Java 17. The workflow installs the current platform-tools package explicitly; the retired standalone SDK `tools` package is not requested. The local assistant execution environment currently has Java 21 but no Android SDK or Gradle installation, so APK compilation must be verified by the GitHub Actions runner.
 
 ## Install and activate
 
