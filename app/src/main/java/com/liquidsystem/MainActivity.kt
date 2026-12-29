@@ -79,13 +79,13 @@ class MainActivity : Activity() {
                     isFocusable = true
                     setOnClickListener { openFeature(feature) }
                 }
-                val name = TextView(this).apply {
+                val name = TextView(this@MainActivity).apply {
                     text = feature
                     textSize = 15f
                     setTextColor(Color.WHITE)
                     typeface = Typeface.DEFAULT_BOLD
                 }
-                val state = TextView(this).apply {
+                val state = TextView(this@MainActivity).apply {
                     text = if (prefs.getBoolean(key(feature), false)) "ON" else "SET UP"
                     textSize = 10f
                     setTextColor(0xFF9EDBD4.toInt())
