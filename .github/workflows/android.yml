@@ -45,13 +45,20 @@ jobs:
           test -s app/build/outputs/apk/debug/app-debug.apk
           ls -lh app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LiquidSystem-1.0.0.apk
+      - name: Verify APK signature
+        run: $ANDROID_HOME/build-tools/36.0.0/apksigner verify --verbose app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Rename APK and create checksum
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk LiquidSystem-1.0.0.apk
+          sha256sum LiquidSystem-1.0.0.apk > LiquidSystem-1.0.0.apk.sha256
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: LiquidSystem-1.0.0
-          path: LiquidSystem-1.0.0.apk
+          path: |
+            LiquidSystem-1.0.0.apk
+            LiquidSystem-1.0.0.apk.sha256
           if-no-files-found: error
           retention-days: 30
